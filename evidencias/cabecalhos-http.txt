@@ -1,0 +1,39 @@
+Pedido: HEAD http://localhost:3114/
+Data: 2026-12-20. Porta 3114, porque a 3000 estava ocupada por outro programa.
+
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self';form-action 'self';frame-ancestors 'self';img-src 'self';object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self'
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Origin-Agent-Cluster: ?1
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
+X-Frame-Options: SAMEORIGIN
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+Permissions-Policy: camera=(self), microphone=(), geolocation=()
+Accept-Ranges: bytes
+Cache-Control: public, max-age=0
+Last-Modified: Sun, 20 Dec 2026 15:54:00 GMT
+ETag: W/"7ae6-1a29428efc3"
+Content-Type: text/html; charset=utf-8
+Content-Length: 31462
+Date: Sun, 20 Dec 2026 16:50:53 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+Tentativas de acesso a ficheiros privados e de outros sites
+
+GET /.env                                     404
+GET /server.js                                404
+GET /server/openrouter.js                     404
+GET /shared/openrouter.js                     404
+GET /package.json                             404
+GET /node_modules/express/package.json        404
+GET /%2e%2e/.env                              404
+GET /api/estado com Host: exemplo.pt          403
+POST /api/descrever sem imagem JPEG           400
+Pedido CORS de https://exemplo.pt             Access-Control-Allow-Origin: (ausente)

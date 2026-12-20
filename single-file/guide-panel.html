@@ -1,0 +1,72 @@
+      <section class="painel guia" role="tabpanel" id="painel-guia" aria-labelledby="separador-guia" tabindex="0" hidden>
+        <h2>Guia de avaliação</h2>
+        <p>Como testar cada passo do enunciado. A aplicação está toda neste ficheiro. Não precisa de instalação nem de Internet, exceto no passo 8.</p>
+
+        <ol>
+          <li>
+            <h3>Estrutura HTML</h3>
+            <p>O vídeo da câmara fica por baixo. Por cima, um canvas transparente mostra as caixas.</p>
+            <p class="ajuda">Código: <code translate="no">#video</code>, <code translate="no">#canvas</code></p>
+          </li>
+          <li>
+            <h3>TensorFlow.js e COCO-SSD</h3>
+            <p>No topo da página, o estado do modelo passa de "A carregar…" a "Pronto". A primeira abertura é a mais demorada.</p>
+            <p class="ajuda">Código: <code translate="no">carregarModelo</code>, <code translate="no">obterModelo</code></p>
+          </li>
+          <li>
+            <h3>Ativar a câmara</h3>
+            <p>Clicar em "Ativar câmara", aceitar o consentimento e autorizar a câmara no browser.</p>
+            <p class="ajuda">Código: <code translate="no">ativarCamara</code>, <code translate="no">getUserMedia</code></p>
+          </li>
+          <li>
+            <h3>Deteção de objetos</h3>
+            <p>Mostrar à câmara um telemóvel, uma garrafa ou uma chávena. Cada objeto recebe uma caixa, o nome e a confiança.</p>
+            <p class="ajuda">Código: <code translate="no">detetarObjetos</code>, <code translate="no">desenharDetecoes</code></p>
+          </li>
+          <li>
+            <h3>Deteção em tempo real</h3>
+            <p>As caixas acompanham o movimento. Em Resultados, "FPS da análise" indica as análises feitas por segundo, até 15.</p>
+            <p class="ajuda">Código: <code translate="no">criarCiclo</code>, <code translate="no">requestAnimationFrame</code></p>
+          </li>
+          <li>
+            <h3>Carregar imagem</h3>
+            <p>Clicar em "Ver um exemplo" ou escolher uma fotografia em "Carregar imagem".</p>
+            <p class="ajuda">Código: <code translate="no">abrirImagem</code>, <code translate="no">validarFicheiro</code></p>
+          </li>
+          <li>
+            <h3>Interface visual</h3>
+            <p>Estreitar a janela: a página adapta-se até à largura de um telemóvel.</p>
+            <p class="ajuda">Código: <code translate="no">&lt;style&gt;</code></p>
+          </li>
+          <li>
+            <h3>Descrever a cena (bónus)</h3>
+            <p>Com uma imagem ou com a câmara, abrir Descrição, escrever uma chave da OpenRouter e clicar em "Descrever Cena com IA".</p>
+            <p class="ajuda">Código: <code translate="no">capturarImagem</code>, <code translate="no">pedirDescricao</code></p>
+          </li>
+          <li>
+            <h3>Refinamentos</h3>
+            <p>Cores por tipo de objeto, confiança mínima nos Filtros, som nos Alertas e consentimento antes de usar a câmara.</p>
+            <p class="ajuda">Código: <code translate="no">corDaCategoria</code>, <code translate="no">filtrarDetecoes</code>, <code translate="no">iniciarAlertas</code>, <code translate="no">pedirConsentimento</code></p>
+          </li>
+        </ol>
+
+        <h3>Diferenças em relação ao enunciado</h3>
+        <ul>
+          <li>Passo 8.1: a chave da API não está no código, onde qualquer pessoa a podia ler. Nesta versão, é escrita na página e não fica guardada. No projeto completo, está num servidor Node.js.</li>
+          <li>Passo 8.3: é usado o Gemini 3.5 Flash Lite, porque o Gemini 2.0 Flash já não está disponível na OpenRouter.</li>
+        </ul>
+
+        <h3>Além do enunciado</h3>
+        <ul>
+          <li>Modo privacidade: tapa com um mosaico as pessoas que o modelo encontra, no ecrã e em todas as imagens que saem da página.</li>
+          <li>Decisão: mostra o caminho desde as 1917 caixas propostas pelo modelo até ao resultado.</li>
+          <li>Histórico e Tempo: mostram quando cada objeto esteve à vista. O histórico pode ser exportado para CSV e JSON.</li>
+          <li>Relatório em PDF, captura da imagem, monitorização de objetos, ecrã inteiro e interface em inglês.</li>
+        </ul>
+
+        <h3>Código e créditos</h3>
+        <p>Para ler o código, usar Ctrl+U no browser ou abrir este ficheiro num editor. O código do projeto vem antes das bibliotecas, com comentários e com o nome do ficheiro de origem de cada parte.</p>
+        <p>A política de segurança só deixa executar o código original: se for alterado, o browser bloqueia-o.</p>
+        <p class="ajuda">TensorFlow.js e COCO-SSD: Google, licença Apache 2.0. Fotografia de exemplo: Snappa.io, StockSnap, licença CC0.</p>
+      </section>
+

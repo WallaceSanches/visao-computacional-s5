@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Deteção de objetos em tempo real no browser, com TensorFlow.js e COCO-SSD.">
+  <meta name="theme-color" content="#0a1525">
+  <title>Visão Computacional S5 — Deteção de Objetos</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer: executa por esta ordem e só depois de a página estar lida. -->
+  <script defer src="vendor/tf.min.js"></script>
+  <script defer src="vendor/coco-ssd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Ícones usados na página através de <use href="#...">. -->
+  <svg class="biblioteca-icones" aria-hidden="true">
+    <symbol id="icone-camara" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 11 6-4v10l-6-4z"/></symbol>
+    <symbol id="icone-desligar" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/></symbol>
+    <symbol id="icone-detetar" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="icone-pausar" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="icone-retomar" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z"/></symbol>
+    <symbol id="icone-imagem" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5-5 3 3 4-4 4 4"/></symbol>
+    <symbol id="icone-ver" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5s9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="icone-remover" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icone-descrever" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></symbol>
+    <symbol id="icone-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+    <symbol id="icone-repetir" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="icone-exportar" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5M5 20h14"/></symbol>
+    <symbol id="icone-apagar" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="icone-fotografia" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="icone-relatorio" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="icone-expandir" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="icone-reduzir" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol>
+    <symbol id="icone-privacidade" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="icone-resultados" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+    <symbol id="icone-filtros" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="icone-alertas" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+    <symbol id="icone-historico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="icone-tempo" viewBox="0 0 24 24"><path d="M4 6h9M9 12h11M4 18h6M15 18h4"/></symbol>
+    <symbol id="icone-decisao" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="m6.6 10.7 3.8-3.3M6.6 13.3l3.8 3.3M13.6 7.4l3.8 3.3M13.6 16.6l3.8-3.3"/></symbol>
+
+    <!-- Um por família de categorias. Só têm <path>, porque drawing.js também os desenha no canvas. -->
+    <symbol id="familia-pessoa" viewBox="0 0 24 24"><path d="M12 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M5 20c.6-4 3.3-6 7-6s6.4 2 7 6"/></symbol>
+    <symbol id="familia-veiculo" viewBox="0 0 24 24"><path d="M4 17v-5l2-5h12l2 5v5zM4 12h16M7 17v2M17 17v2"/></symbol>
+    <symbol id="familia-rua" viewBox="0 0 24 24"><path d="M8 3h8v18H8zM12 7.5h.01M12 12h.01M12 16.5h.01"/></symbol>
+    <symbol id="familia-animal" viewBox="0 0 24 24"><path d="M12 13c-2.6 0-5 2.2-5 4.6 0 1.6 1.2 2.4 2.6 2.4 1 0 1.5-.4 2.4-.4s1.4.4 2.4.4c1.4 0 2.6-.8 2.6-2.4 0-2.4-2.4-4.6-5-4.6zM5 10v1.5M9.5 5.5V7M14.5 5.5V7M19 10v1.5"/></symbol>
+    <symbol id="familia-acessorio" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></symbol>
+    <symbol id="familia-desporto" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></symbol>
+    <symbol id="familia-cozinha" viewBox="0 0 24 24"><path d="M5 8h11v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h2a2 2 0 0 1 0 5h-2"/></symbol>
+    <symbol id="familia-comida" viewBox="0 0 24 24"><path d="M12 8.5C10.5 7 5 6.8 5 12.5c0 4.5 3 8 5 8 .9 0 1.2-.5 2-.5s1.1.5 2 .5c2 0 5-3.5 5-8 0-5.7-5.5-5.5-7-4zM12 8.5c0-2.5 1-4 3-5"/></symbol>
+    <symbol id="familia-mobilia" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M7 13h10M7 5h10M7 9h10"/></symbol>
+    <symbol id="familia-eletronica" viewBox="0 0 24 24"><path d="M5 5h14v10H5zM3 19h18"/></symbol>
+    <symbol id="familia-eletrodomestico" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM6 10h12M9 6v1M9 13v3"/></symbol>
+    <symbol id="familia-casa" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></symbol>
+  </svg>
+
+  <header class="topo">
+    <div class="marca">
+      <img src="assets/icons/favicon.svg" alt="" width="30" height="30">
+      <h1>Visão Computacional S5</h1>
+      <p>Deteção de objetos em tempo real no browser</p>
+    </div>
+    <dl class="estados">
+      <div><dt>Modelo</dt><dd id="estado-modelo" role="status" data-estado="inativo">Por carregar</dd></div>
+      <div><dt>Câmara</dt><dd id="estado-camara" role="status" data-estado="inativo">Desligada</dd></div>
+    </dl>
+    <button type="button" class="botao" id="botao-idioma" lang="en" translate="no">English</button>
+    <progress id="progresso-modelo" aria-label="A carregar o modelo" hidden></progress>
+  </header>
+
+  <!-- Só fica à vista se o código não arrancar. app.js retira-o. -->
+  <p class="aviso-arranque" id="aviso-arranque" translate="no">A abrir a aplicação. Se esta mensagem não desaparecer, inicia o servidor com "npm start", na pasta do projeto, e abre http://localhost:3000.</p>
+
+  <main class="painel-principal">
+    <!-- data-fonte indica o que está à vista: nenhuma, espera, video, imagem ou tapada. -->
+    <section class="palco" id="palco" data-fonte="nenhuma" aria-labelledby="titulo-visualizacao">
+      <h2 class="so-leitor" id="titulo-visualizacao">Visualização</h2>
+
+      <!-- O vídeo ou a imagem ficam por baixo. O último canvas, transparente, mostra as caixas. -->
+      <div class="quadro" id="quadro">
+        <video id="video" autoplay muted playsinline aria-label="Imagem da webcam"></video>
+        <canvas id="imagem" role="img" aria-label="Imagem carregada"></canvas>
+        <canvas id="imagem-tapada" role="img" aria-label="Imagem com as pessoas tapadas"></canvas>
+        <canvas id="canvas" aria-hidden="true"></canvas>
+        <p class="palco-mensagem" id="mensagem-palco" hidden></p>
+      </div>
+
+      <div class="palco-topo">
+        <label class="palco-selo" id="escolha-camara" hidden>
+          <svg aria-hidden="true"><use href="#icone-camara"/></svg><span class="so-leitor">Câmara</span>
+          <select id="selecao-camara"></select>
+        </label>
+        <p class="palco-selo" id="imagem-aberta" hidden>
+          <span id="nome-imagem"></span>
+          <button type="button" class="palco-fechar" id="botao-remover-imagem"><svg aria-hidden="true"><use href="#icone-remover"/></svg><span class="so-leitor">Remover imagem</span></button>
+        </p>
+        <p class="palco-selo" id="selo-privacidade" hidden>
+          <svg aria-hidden="true"><use href="#icone-privacidade"/></svg><span>Modo privacidade</span>
+        </p>
+        <p class="palco-selo selo-monitorizacao" id="selo-monitorizacao" hidden></p>
+      </div>
+
+      <div class="palco-erros">
+        <p class="mensagem-erro" id="mensagem-erro-camara" role="alert"></p>
+        <p class="mensagem-erro" id="mensagem-erro-imagem" role="alert"></p>
+        <p class="mensagem-erro" id="mensagem-erro" role="alert"></p>
+        <div class="controlos">
+          <button type="button" class="botao" id="botao-repetir-modelo" hidden>
+            <svg aria-hidden="true"><use href="#icone-repetir"/></svg>Tentar novamente
+          </button>
+          <button type="button" class="botao" id="botao-fechar-erros">
+            <svg aria-hidden="true"><use href="#icone-remover"/></svg>Fechar aviso
+          </button>
+        </div>
+      </div>
+
+      <div class="entrada" id="entrada">
+        <h3>O que queres analisar?</h3>
+        <div class="escolhas">
+          <button type="button" class="escolha escolha-principal" id="botao-ativar" disabled>
+            <svg aria-hidden="true"><use href="#icone-camara"/></svg><strong>Ativar câmara</strong>
+            <span>Deteção em tempo real</span>
+          </button>
+          <button type="button" class="escolha" id="entrada-carregar">
+            <svg aria-hidden="true"><use href="#icone-imagem"/></svg><strong>Carregar imagem</strong>
+            <span>JPEG, PNG ou WebP, até 10 MB</span>
+          </button>
+          <button type="button" class="escolha" id="botao-exemplo">
+            <svg aria-hidden="true"><use href="#icone-ver"/></svg><strong>Ver um exemplo</strong>
+            <span>Uma fotografia já incluída</span>
+          </button>
+        </div>
+        <!-- Os leitores de ecrã recebem o mesmo estado no topo da página. -->
+        <p class="entrada-modelo" id="entrada-modelo" data-estado="inativo" aria-hidden="true"></p>
+        <p class="ajuda">As imagens são analisadas neste computador. Também podes arrastar uma imagem para aqui.</p>
+        <p class="autoria">Projeto S5 — Visão Computacional. <span translate="no">Wallace Gurgel Sanches</span></p>
+      </div>
+
+      <!-- O mesmo texto é anunciado aos leitores de ecrã no separador dos alertas. -->
+      <p class="palco-aviso" id="aviso-alerta" aria-hidden="true" hidden></p>
+
+      <input type="file" id="ficheiro-imagem" accept="image/jpeg,image/png,image/webp" hidden>
+
+      <!-- Em cada botão, o primeiro texto é curto e só visual. O segundo é o nome completo. -->
+      <div class="ferramentas" id="ferramentas" role="group" aria-label="Controlos da câmara e da análise" hidden>
+        <button type="button" class="ferramenta" id="botao-camara">
+          <svg aria-hidden="true"><use id="icone-botao-camara" href="#icone-camara"/></svg>
+          <span class="curto" id="curto-botao-camara" aria-hidden="true">Ativar</span><span class="completo" id="texto-botao-camara">Ativar câmara</span>
+        </button>
+        <button type="button" class="ferramenta" id="botao-pausar">
+          <svg aria-hidden="true"><use id="icone-botao-pausar" href="#icone-pausar"/></svg>
+          <span class="curto" id="curto-botao-pausar" aria-hidden="true">Pausar</span><span class="completo" id="texto-botao-pausar">Pausar análise</span>
+        </button>
+        <button type="button" class="ferramenta" id="botao-detetar" disabled>
+          <svg aria-hidden="true"><use href="#icone-detetar"/></svg>
+          <span class="curto" aria-hidden="true">Detetar</span><span class="completo">Detetar objetos</span>
+        </button>
+        <button type="button" class="ferramenta" id="botao-carregar">
+          <svg aria-hidden="true"><use href="#icone-imagem"/></svg>
+          <span class="curto" aria-hidden="true">Imagem</span><span class="completo">Carregar imagem</span>
+        </button>
+        <button type="button" class="ferramenta" id="botao-privacidade" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#icone-privacidade"/></svg>
+          <span class="curto" aria-hidden="true">Privacidade</span><span class="completo">Modo privacidade</span>
+        </button>
+        <button type="button" class="ferramenta" id="botao-guardar" disabled>
+          <svg aria-hidden="true"><use href="#icone-fotografia"/></svg>
+          <span class="curto" aria-hidden="true">Guardar</span><span class="completo">Guardar imagem</span>
+        </button>
+        <button type="button" class="ferramenta" id="botao-relatorio" disabled>
+          <svg aria-hidden="true"><use href="#icone-relatorio"/></svg>
+          <span class="curto" aria-hidden="true">Relatório</span><span class="completo">Relatório em PDF</span>
+        </button>
+        <button type="button" class="ferramenta" id="botao-ecra-inteiro" hidden>
+          <svg aria-hidden="true"><use id="icone-ecra-inteiro" href="#icone-expandir"/></svg>
+          <span class="curto" aria-hidden="true">Ecrã inteiro</span><span class="completo" id="texto-ecra-inteiro">Ver em ecrã inteiro</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="lateral">
+      <div class="separadores" id="separadores" role="tablist" aria-label="Painéis">
+        <button type="button" role="tab" id="separador-resultados" aria-controls="painel-resultados">
+          <svg aria-hidden="true"><use href="#icone-resultados"/></svg>Resultados
+        </button>
+        <button type="button" role="tab" id="separador-filtros" aria-controls="painel-filtros">
+          <svg aria-hidden="true"><use href="#icone-filtros"/></svg>Filtros
+        </button>
+        <button type="button" role="tab" id="separador-alertas" aria-controls="painel-alertas">
+          <svg aria-hidden="true"><use href="#icone-alertas"/></svg>Alertas
+        </button>
+        <button type="button" role="tab" id="separador-historico" aria-controls="painel-historico">
+          <svg aria-hidden="true"><use href="#icone-historico"/></svg>Histórico
+        </button>
+        <button type="button" role="tab" id="separador-tempo" aria-controls="painel-tempo">
+          <svg aria-hidden="true"><use href="#icone-tempo"/></svg>Tempo
+        </button>
+        <button type="button" role="tab" id="separador-decisao" aria-controls="painel-decisao">
+          <svg aria-hidden="true"><use href="#icone-decisao"/></svg>Decisão
+        </button>
+        <button type="button" role="tab" id="separador-descricao" aria-controls="painel-descricao">
+          <svg aria-hidden="true"><use href="#icone-descrever"/></svg>Descrição
+        </button>
+        <button type="button" role="tab" id="separador-privacidade" aria-controls="painel-privacidade">
+          <svg aria-hidden="true"><use href="#icone-privacidade"/></svg>Privacidade
+        </button>
+      </div>
+
+      <section class="painel" role="tabpanel" id="painel-resultados" aria-labelledby="separador-resultados" tabindex="0">
+        <h2>Resultados</h2>
+        <p class="total"><strong id="contador-objetos">0</strong> <span id="unidade-objetos">objetos</span></p>
+        <p class="nota" id="aviso-tapadas" hidden></p>
+
+        <dl class="medidas">
+          <div><dt>Confiança média</dt><dd id="confianca-media">—</dd></div>
+          <div><dt>FPS da análise</dt><dd id="fps">—</dd></div>
+          <div><dt>Resolução</dt><dd id="resolucao">—</dd></div>
+        </dl>
+
+        <h3>Objetos identificados</h3>
+        <p class="ajuda" id="resumo-filtros"></p>
+        <p class="ajuda" id="sem-objetos">Ainda não foram identificados objetos.</p>
+        <ul class="lista-objetos" id="lista-objetos"></ul>
+        <button type="button" class="botao" id="botao-limpar" hidden>
+          <svg aria-hidden="true"><use href="#icone-remover"/></svg>Limpar resultados
+        </button>
+      </section>
+
+      <section class="painel" role="tabpanel" id="painel-filtros" aria-labelledby="separador-filtros" tabindex="0" hidden>
+        <h2>Filtros</h2>
+        <div class="fonte">
+          <div class="titulo-valor">
+            <label for="controlo-confianca">Confiança mínima</label>
+            <strong id="valor-confianca" aria-hidden="true"></strong>
+          </div>
+          <input type="range" id="controlo-confianca" min="0" max="100" step="5" aria-describedby="ajuda-confianca">
+          <p class="ajuda" id="ajuda-confianca">Um valor mais baixo mostra mais objetos, mas também mais erros.</p>
+        </div>
+        <button type="button" class="botao" id="botao-repor-filtros">Repor filtros</button>
+
+        <h3>Categorias: <span id="resumo-categorias"></span></h3>
+        <div class="fonte">
+          <label for="procurar-categoria">Procurar categoria</label>
+          <input type="search" id="procurar-categoria" autocomplete="off">
+          <div class="controlos">
+            <button type="button" class="botao" id="categorias-todas">Todas</button>
+            <button type="button" class="botao" id="categorias-nenhuma">Nenhuma</button>
+          </div>
+          <p class="ajuda" id="sem-categorias" role="status" hidden>Nenhuma categoria com esse nome.</p>
+          <div class="lista-categorias" id="lista-categorias" role="group" aria-label="Categorias apresentadas"></div>
+        </div>
+      </section>
+
+      <section class="painel" role="tabpanel" id="painel-alertas" aria-labelledby="separador-alertas" tabindex="0" hidden>
+        <h2>Alertas</h2>
+        <div>
+          <p class="ajuda">Quando surgir um objeto vigiado que os filtros aceitem:</p>
+          <label class="opcao"><input type="checkbox" id="alerta-ativo">Tocar um som</label>
+          <label class="opcao"><input type="checkbox" id="alerta-visual">Mostrar um aviso na imagem</label>
+        </div>
+
+        <div class="fonte">
+          <label for="alerta-selecao">Objetos vigiados</label>
+          <div class="linha">
+            <select id="alerta-selecao"><option value="">Escolher objeto</option></select>
+            <button type="button" class="botao" id="alerta-adicionar">Adicionar</button>
+          </div>
+          <p class="ajuda" id="alerta-vazio">Adiciona pelo menos um objeto.</p>
+          <ul class="etiquetas" id="alerta-lista"></ul>
+        </div>
+
+        <div class="fonte">
+          <label for="alerta-volume">Volume</label>
+          <div class="linha">
+            <input type="range" id="alerta-volume" min="0" max="100" step="5">
+            <button type="button" class="botao" id="alerta-testar">Testar som</button>
+          </div>
+        </div>
+        <p class="ajuda" id="alerta-ultimo" role="status"></p>
+
+        <h3>Monitorização</h3>
+        <p class="ajuda">Avisa quando um objeto vigiado surge ou desaparece. Usa este modo só num espaço em que tenhas autorização.</p>
+        <p class="ajuda" id="monitorizacao-objetos">Para iniciar, ativa a câmara e adiciona um objeto vigiado, exceto "Pessoa".</p>
+        <div class="fonte">
+          <label for="monitorizacao-duracao">Duração máxima</label>
+          <select id="monitorizacao-duracao">
+            <option value="15">15 minutos</option>
+            <option value="30" selected>30 minutos</option>
+            <option value="60">1 hora</option>
+            <option value="120">2 horas</option>
+          </select>
+        </div>
+        <button type="button" class="botao" id="monitorizacao-iniciar" disabled>Iniciar monitorização</button>
+        <button type="button" class="botao botao-perigo" id="monitorizacao-terminar" hidden>Terminar monitorização</button>
+        <p class="ajuda" id="monitorizacao-estado" role="status"></p>
+      </section>
+
+      <section class="painel" role="tabpanel" id="painel-historico" aria-labelledby="separador-historico" tabindex="0" hidden>
+        <h2>Histórico de deteções</h2>
+        <div>
+          <label class="opcao"><input type="checkbox" id="historico-ativo">Registar os objetos detetados</label>
+          <p class="ajuda">Cada registo indica quando um objeto esteve à vista, com a quantidade e a confiança máximas. Guarda apenas texto neste browser, nunca imagens.</p>
+        </div>
+
+        <div class="controlos">
+          <button type="button" class="botao" id="historico-csv">
+            <svg aria-hidden="true"><use href="#icone-exportar"/></svg>Exportar CSV
+          </button>
+          <button type="button" class="botao" id="historico-json">
+            <svg aria-hidden="true"><use href="#icone-exportar"/></svg>Exportar JSON
+          </button>
+          <button type="button" class="botao botao-perigo" id="historico-apagar">
+            <svg aria-hidden="true"><use href="#icone-apagar"/></svg>Apagar histórico
+          </button>
+        </div>
+
+        <p class="ajuda" id="historico-total"></p>
+        <table>
+          <caption class="so-leitor">Tabela de registos</caption>
+          <thead>
+            <tr>
+              <th scope="col">Objeto</th>
+              <th scope="col">Início</th>
+              <th scope="col">Duração</th>
+            </tr>
+          </thead>
+          <tbody id="historico-corpo"></tbody>
+        </table>
+        <p class="ajuda" id="historico-vazio">Os objetos detetados aparecem aqui.</p>
+      </section>
+
+      <section class="painel" role="tabpanel" id="painel-tempo" aria-labelledby="separador-tempo" tabindex="0" hidden>
+        <h2>Linha do tempo</h2>
+        <p class="ajuda">Mostra quando cada objeto esteve à vista, com os registos do histórico.</p>
+        <p class="ajuda" id="tempo-vazio">Ainda não há registos. Ativa a câmara ou carrega uma imagem, com o histórico ligado.</p>
+        <div class="fonte" id="tempo-escolha">
+          <label for="tempo-sessao">Período</label>
+          <select id="tempo-sessao"></select>
+        </div>
+        <div id="tempo-grafico"></div>
+      </section>
+
+      <section class="painel" role="tabpanel" id="painel-decisao" aria-labelledby="separador-decisao" tabindex="0" hidden>
+        <h2>Como o modelo decide</h2>
+        <p class="ajuda" id="decisao-vazia">Ativa a câmara ou carrega uma imagem para veres o caminho até ao resultado.</p>
+        <ol class="passos" id="decisao-passos" hidden>
+          <li><strong id="decisao-total"></strong><span>caixas propostas pelo modelo</span><progress max="1" value="1" aria-hidden="true"></progress></li>
+          <li><strong id="decisao-acima"></strong><span id="decisao-texto"></span><progress max="1" id="decisao-barra-acima" aria-hidden="true"></progress></li>
+          <li><strong id="decisao-finais"></strong><span>depois de juntar as repetidas</span><progress max="1" id="decisao-barra-finais" aria-hidden="true"></progress></li>
+        </ol>
+        <div class="fonte">
+          <div class="titulo-valor">
+            <label for="decisao-confianca">Confiança mínima</label>
+            <strong id="decisao-valor" aria-hidden="true"></strong>
+          </div>
+          <input type="range" id="decisao-confianca" min="5" max="95" step="5" aria-describedby="ajuda-decisao">
+          <p class="ajuda" id="ajuda-decisao">Só muda esta explicação. Os filtros ficam como estão.</p>
+        </div>
+        <div>
+          <label class="opcao"><input type="checkbox" id="decisao-juntar" aria-describedby="ajuda-juntar">Juntar as caixas repetidas</label>
+          <p class="ajuda" id="ajuda-juntar">Duas caixas com mais de 50% de sobreposição contam como o mesmo objeto. Fica a de maior confiança.</p>
+        </div>
+
+        <h3>Desempenho</h3>
+        <dl class="medidas">
+          <div><dt>Tempo por análise</dt><dd id="tempo-analise">—</dd></div>
+          <div><dt>Análises feitas</dt><dd id="total-analises">—</dd></div>
+          <div><dt>Memória do modelo</dt><dd id="memoria">—</dd></div>
+          <div><dt>Arranque do modelo</dt><dd id="tempo-carregamento">—</dd></div>
+        </dl>
+        <p class="ajuda">O tempo por análise é a média das últimas 15.</p>
+      </section>
+
+      <section class="painel" role="tabpanel" id="painel-descricao" aria-labelledby="separador-descricao" tabindex="0" hidden>
+        <h2>Descrição da cena</h2>
+        <p class="ajuda">Ao clicar, a imagem atual é enviada à OpenRouter e ao fornecedor do modelo de IA. Não envies imagens com dados pessoais ou palavras-passe.</p>
+        <button type="button" class="botao botao-principal" id="botao-descrever" disabled>
+          <svg aria-hidden="true"><use href="#icone-descrever"/></svg>Descrever Cena com IA
+        </button>
+
+        <p class="mensagem-erro" id="mensagem-erro-descricao" role="alert"></p>
+        <div aria-live="polite">
+          <p class="a-processar" id="a-descrever" hidden>A IA está a analisar a imagem…</p>
+          <p class="texto-descricao" id="descricao-cena" hidden></p>
+        </div>
+        <div class="controlos" id="acoes-descricao" hidden>
+          <button type="button" class="botao" id="botao-copiar">
+            <svg aria-hidden="true"><use href="#icone-copiar"/></svg><span id="texto-botao-copiar" aria-live="polite">Copiar descrição</span>
+          </button>
+        </div>
+        <p class="ajuda" id="origem-descricao" hidden></p>
+      </section>
+
+      <section class="painel" role="tabpanel" id="painel-privacidade" aria-labelledby="separador-privacidade" tabindex="0" hidden>
+        <h2>Privacidade</h2>
+        <label class="opcao"><input type="checkbox" id="privacidade-ativa" aria-describedby="ajuda-privacidade">Modo privacidade</label>
+        <div class="texto" id="ajuda-privacidade">
+          <p>Tapa as pessoas com um mosaico no ecrã, nas imagens guardadas, no relatório e na imagem enviada à IA. As pessoas também deixam de aparecer nos resultados, nos alertas e no histórico.</p>
+          <p>Com a câmara, só são mostradas imagens já analisadas e tapadas.</p>
+          <p>O modelo pode não encontrar uma pessoa. Confirma a imagem antes de a partilhares.</p>
+        </div>
+
+        <h3>Os teus dados</h3>
+        <div class="texto">
+          <p>A deteção de objetos é feita neste computador. As imagens só são guardadas se clicares em "Guardar imagem" ou criares um relatório. Só são enviadas para um serviço externo se pedires a descrição da cena com IA.</p>
+          <p>O histórico guarda neste browser o nome dos objetos, a data e a hora. Retirar o consentimento desliga a câmara e apaga os registos feitos com ela.</p>
+          <p id="estado-consentimento"></p>
+        </div>
+        <button type="button" class="botao" id="botao-retirar-consentimento" hidden>Retirar consentimento</button>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="dialogo" id="dialogo-consentimento" aria-labelledby="titulo-consentimento">
+    <form method="dialog">
+      <h2 id="titulo-consentimento">Autorizas o uso da webcam?</h2>
+      <p>A imagem da webcam é usada apenas para detetar objetos nesta página.</p>
+      <ul>
+        <li>A deteção é feita neste computador. O vídeo não é gravado. Só é guardada uma imagem se clicares em "Guardar imagem" ou criares um relatório.</li>
+        <li>Uma imagem só sai do computador se clicares em "Descrever Cena com IA". Nesse caso, é enviada à OpenRouter e ao fornecedor do modelo, que podem estar fora da União Europeia.</li>
+        <li>O nome dos objetos, a data e a hora ficam num histórico guardado só neste browser. Podes desligar, exportar ou apagar esse histórico.</li>
+        <li>O microfone não é usado e não há reconhecimento facial.</li>
+        <li>Se outras pessoas puderem aparecer na imagem, informa-as e pede-lhes autorização antes de continuar. O modo privacidade pode tapá-las com um mosaico.</li>
+      </ul>
+      <p>Podes desligar a câmara a qualquer momento e retirar o consentimento no separador Privacidade.</p>
+      <div class="controlos">
+        <button class="botao botao-principal" value="aceitar">Aceitar e ativar</button>
+        <button class="botao" value="recusar">Recusar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialogo" id="dialogo-monitorizacao" aria-labelledby="titulo-dialogo-monitorizacao">
+    <form method="dialog">
+      <h2 id="titulo-dialogo-monitorizacao">Iniciar a monitorização?</h2>
+      <p>Este modo destina-se a vigiar objetos, num espaço em que tenhas autorização para usar uma câmara.</p>
+      <ul>
+        <li>Só são apresentados e registados os objetos vigiados. As pessoas não são assinaladas nem registadas, mas aparecem no vídeo em direto. O modo privacidade tapa-as.</li>
+        <li>O vídeo não é gravado nem enviado. Se o histórico estiver ligado, guarda o nome dos objetos, a data e a hora.</li>
+        <li>Para parar, usa o botão "Terminar monitorização" ou desliga a câmara.</li>
+        <li>Mantém esta página visível. O browser suspende a análise se mudares de separador ou minimizares a janela.</li>
+        <li>O modelo comete erros. Não uses este modo como sistema de segurança.</li>
+      </ul>
+      <label class="opcao"><input type="checkbox" required>Tenho autorização para usar a câmara neste espaço e informei as pessoas que o usam.</label>
+      <div class="controlos">
+        <button class="botao botao-principal" value="iniciar">Iniciar</button>
+        <button class="botao" value="cancelar" formnovalidate>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialogo" id="dialogo-apagar" aria-labelledby="titulo-apagar">
+    <form method="dialog">
+      <h2 id="titulo-apagar">Apagar todo o histórico?</h2>
+      <p>Esta ação não pode ser anulada. Exporta primeiro os registos de que precisares.</p>
+      <p>Com a câmara ligada, os objetos à vista voltam a ser registados.</p>
+      <div class="controlos">
+        <button class="botao botao-perigo" value="apagar">Apagar</button>
+        <button class="botao" value="cancelar" autofocus>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Relatório: só aparece na impressão. É preenchido por report.js. -->
+  <article class="folha" id="folha">
+    <h2>Relatório de deteção</h2>
+    <p id="folha-origem"></p>
+    <p id="folha-tapadas">Modo privacidade ligado: as pessoas encontradas pelo modelo estão tapadas e não constam da tabela.</p>
+    <canvas id="folha-imagem"></canvas>
+    <div class="folha-colunas">
+      <section id="folha-lista">
+        <h3>Objetos identificados</h3>
+        <table id="folha-tabela">
+          <thead>
+            <tr>
+              <th scope="col">Objeto</th>
+              <th scope="col">Quantidade</th>
+              <th scope="col">Confiança</th>
+            </tr>
+          </thead>
+          <tbody id="folha-objetos"></tbody>
+        </table>
+        <p id="folha-sem-objetos">Nenhum objeto reconhecido com os filtros atuais.</p>
+      </section>
+      <section id="folha-tempo">
+        <h3>Linha do tempo</h3>
+        <div id="folha-grafico"></div>
+      </section>
+    </div>
+    <section id="folha-descricao">
+      <h3>Descrição da cena</h3>
+      <p id="folha-texto"></p>
+      <p class="ajuda" id="folha-modelo"></p>
+    </section>
+    <footer>
+      <p>A deteção foi feita no próprio computador, com TensorFlow.js e COCO-SSD. O modelo comete erros.</p>
+      <p>Projeto S5 — Visão Computacional. <span translate="no">Wallace Gurgel Sanches</span></p>
+    </footer>
+  </article>
+</body>
+</html>

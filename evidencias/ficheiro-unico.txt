@@ -1,0 +1,116 @@
+Verificações da versão num só ficheiro, aberta como ficheiro local e sozinha numa pasta
+Data: 2026-12-20. Chrome 159.0.8154.59 e Edge 159.0.4402.72, sem janela, Windows 11
+Ficheiro: entrega/visao.html, versão 2.0.0, 12094856 bytes
+SHA-256: 0e3cdbe20e7454f7115dddd9306de26f50fde1055c3dcf91828462f66c4a9f1c
+
+A cópia verificada tinha a marca que o Windows põe nos ficheiros vindos da Internet (Zone.Identifier, zona 3).
+
+Simulado: a câmara, com uma fotografia repetida em vídeo, e as respostas da OpenRouter.
+Real: o pedido à OpenRouter feito com uma chave inventada, para confirmar o erro 401.
+
+Resultado: 160 verificações corretas, 80 em cada browser, 0 falhas
+As linhas abaixo são as do Chrome. No Edge, foram feitas as mesmas verificações, com o mesmo
+resultado. Só mudaram valores como horas, tempos e FPS.
+
+== Abrir, ver o exemplo e usar a câmara (9)
+
+OK   abre como ficheiro local e carrega o modelo | Pronto (placa gráfica)
+OK   abre no guia, com as três escolhas à vista numa janela de 1366 × 640
+OK   fotografia de exemplo | Cadeira: 91% 76% 55% ; Pessoa: 81% ; Planta em vaso: 61%
+OK   pede o consentimento antes da câmara
+OK   câmara (simulada) em tempo real | Cão: 96% 90% ; Pessoa: 60% | 1280 × 720
+OK   desativar liberta a câmara e volta à entrada
+OK   a 360 píxeis de largura, sem deslocamento horizontal
+OK   sem exceções nem erros registados pelo browser
+OK   nenhum pedido à rede | 2 pedidos: o próprio ficheiro e o ícone incluído nele
+
+== Descrição com IA (31)
+
+OK   sem imagem, o botão está inativo
+OK   sem chave, pede-a e não envia nada
+OK   o cursor fica no campo da chave
+OK   uma chave com caracteres impossíveis é recusada sem pedido
+OK   descrição apresentada como texto, sem criar elementos
+OK   indica que o texto é de IA e o modelo
+OK   a chave vai no cabeçalho, sem espaços
+OK   modelo predefinido | google/gemini-3.5-flash-lite
+OK   imagem JPEG em base64 | 110 KB
+OK   instruções em português
+OK   só fornecedores que não guardam os dados
+OK   a chave não fica em localStorage, sessionStorage, cookies nem no HTML
+OK   sem Referer
+OK   usa o modelo escrito na página
+OK   com o campo vazio, usa o modelo predefinido
+OK   erro 401 | A chave da OpenRouter é inválida ou foi desativada.
+OK   erro 402 | A conta da OpenRouter não tem saldo suficiente para este pedido.
+OK   erro 404 | Este modelo não está disponível na OpenRouter. Indica outro que aceite imagens.
+OK   erro 429 | Foram feitos demasiados pedidos ao serviço de IA. Espera um pouco e tenta novamente.
+OK   erro 503 | Nenhum fornecedor do modelo está disponível neste momento. Tenta novamente mais tarde.
+OK   resposta que não é JSON | O modelo de IA não devolveu nenhuma descrição. Tenta novamente.
+OK   sem Internet | Não foi possível contactar o serviço de IA. Verifica a ligação à Internet.
+OK   serviço que não responde (limite encurtado para 0,75 s) | O serviço de IA demorou demasiado a responder. Tenta novamente.
+OK   remover a imagem cancela o pedido, sem erro
+OK   em inglês, pede a descrição em inglês
+OK   a chave mantém-se no campo ao mudar de idioma
+OK   OpenRouter verdadeira, chave inventada | A chave da OpenRouter é inválida ou foi desativada.
+OK   ao reabrir, o campo da chave está vazio
+OK   sem exceções
+OK   sem bloqueios da política de segurança
+OK   nenhum outro endereço contactado | file:///…/visao.html data:… (ícone) https://openrouter.ai/api/v1/chat/completions
+
+== Transferências e dados guardados no browser (23)
+
+OK   fotografia de exemplo | Cadeira: 91% 76% 55% ; Pessoa: 81% ; Planta em vaso: 61%
+OK   Guardar imagem | captura_2026-12-20_16-35-26.png 960x640
+OK   Exportar CSV | Início;Fim;Objeto;Quantidade máxima;Confiança máxima (%);Origem // 2026-12-20 16:35:26;2026-12-20 16:35:26;Cadeira;3;91;Imagem
+OK   Exportar JSON
+OK   o filtro de confiança a 80% retira o que está abaixo | Cadeira: 91% ; Pessoa: 81%
+OK   ao reabrir, mantém idioma, filtro, privacidade, consentimento e histórico | consentimento-camara,filtros,historico,idioma,modo-privacidade
+OK   não volta a pedir o consentimento já dado
+OK   retirar o consentimento desliga a câmara e apaga os registos dela
+OK   arranca com dados estragados: lixo
+OK   arranca com dados estragados: null
+OK   arranca com dados estragados: []
+OK   arranca com dados estragados: {}
+OK   arranca com dados estragados: 123
+OK   arranca com dados estragados: "x"
+OK   arranca com dados estragados: {"registos":[null,1,{}],
+OK   sem exceções
+OK   o browser está mesmo a bloquear
+OK   armazenamento bloqueado: a aplicação arranca
+OK   armazenamento bloqueado: deteta | Cadeira: 91% 76% 55% ; Pessoa: 81% ; Planta em vaso: 61%
+OK   armazenamento bloqueado: pede o consentimento
+OK   armazenamento bloqueado: a câmara funciona | Cão: 96% 90% ; Pessoa: 60%
+OK   armazenamento bloqueado: o modo privacidade funciona | Cão: 96% 90%
+OK   armazenamento bloqueado: sem exceções
+
+== Situações em que algo falta (15)
+
+OK   sem JavaScript, o aviso continua na página
+OK   código alterado: não é executado e o aviso aparece
+OK   código alterado: foi a política de segurança a bloquear
+OK   placa gráfica simulada (SwiftShader) | Pronto (placa gráfica) | webgl2 true, webgl true | arranque 26,6 s | análise 1044 ms | Cadeira: 91% 76% 55% ; Pessoa: 81% ; Planta em vaso: 61%
+OK   placa gráfica simulada (SwiftShader): sem exceções
+OK   sem WebGL | Pronto (processador) | webgl2 false, webgl false | arranque 4,8 s | análise 6285 ms | Cadeira: 91% 76% 55% ; Pessoa: 81% ; Planta em vaso: 61%
+OK   sem WebGL: sem exceções | avisos do TensorFlow.js: WebGL indisponível
+OK   só WebGL 1 | Pronto (placa gráfica) | webgl2 false, webgl true | arranque 4,1 s | análise 381 ms | Cadeira: 91% 76% 55% ; Pessoa: 81% ; Planta em vaso: 61%
+OK   só WebGL 1: sem exceções
+OK   sem câmara | Não foi encontrada nenhuma câmara. Verifica se está ligada ao computador.
+OK   sem câmara: volta ao ecrã de entrada, com o aviso e o botão à vista
+OK   sem câmara: a imagem de exemplo continua a funcionar
+OK   câmara recusada | O acesso à câmara foi recusado. Autoriza a câmara no ícone à esquerda do endereço e tenta novamente.
+OK   câmara recusada: volta ao ecrã de entrada, com o aviso e o botão à vista
+OK   câmara recusada: a imagem de exemplo continua a funcionar
+
+== Comparação entre versões, em 22 fotografias (2)
+
+OK   versão 1.1 e versão 2.0 com servidor: resultados iguais nas 22 fotografias, a partir de 5% | 386 e 386 objetos
+OK   servidor e ficheiro único: acima de 50%, os mesmos objetos em 22 de 22 fotografias | 47 objetos, maior diferença de confiança: 1 ponto 
+
+== Tempo de abertura, com um perfil novo do browser e sem mais nada a correr
+
+                  1.ª abertura    aberturas seguintes    maior paragem da página, na 1.ª
+Chrome            3,7 a 3,8 s     0,9 s                  0,3 a 0,4 s
+Edge              3,8 s           1,1 a 1,2 s            0,4 a 0,7 s
+
+A versão 1.1, medida na mesma altura, demorou 2,8 a 3,8 s na primeira abertura e 1,0 a 1,2 s nas seguintes.

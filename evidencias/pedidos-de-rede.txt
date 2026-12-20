@@ -1,0 +1,51 @@
+Pedidos feitos pelo browser ao abrir a página, usar a câmara, abrir uma imagem, guardar uma captura, mudar os
+filtros, ver a decisão do modelo, usar o modo privacidade e pedir uma descrição.
+Data: 2026-12-20. Obtidos com performance.getEntriesByType('resource'), no Chrome sem janela. Porta 3100, porque a 3000
+estava ocupada por outro programa. O servidor enviou o pedido de descrição a um serviço de IA simulado, no mesmo computador.
+
+http://localhost:3100/
+http://localhost:3100/css/style.css
+http://localhost:3100/vendor/tf.min.js
+http://localhost:3100/vendor/coco-ssd.min.js
+http://localhost:3100/assets/icons/favicon.svg
+http://localhost:3100/js/app.js
+http://localhost:3100/js/camera.js
+http://localhost:3100/js/boxes.js
+http://localhost:3100/js/alerts.js
+http://localhost:3100/js/config.js
+http://localhost:3100/js/consent.js
+http://localhost:3100/js/decision.js
+http://localhost:3100/js/description.js
+http://localhost:3100/js/detection.js
+http://localhost:3100/js/environment.js
+http://localhost:3100/js/drawing.js
+http://localhost:3100/js/export.js
+http://localhost:3100/js/fullscreen.js
+http://localhost:3100/js/filters.js
+http://localhost:3100/js/history.js
+http://localhost:3100/js/i18n.js
+http://localhost:3100/js/image-upload.js
+http://localhost:3100/js/metrics.js
+http://localhost:3100/js/monitoring.js
+http://localhost:3100/js/privacy.js
+http://localhost:3100/js/report.js
+http://localhost:3100/js/realtime.js
+http://localhost:3100/js/results.js
+http://localhost:3100/js/tabs.js
+http://localhost:3100/js/timeline.js
+http://localhost:3100/js/tracking.js
+http://localhost:3100/js/translations.js
+http://localhost:3100/js/dialog.js
+http://localhost:3100/js/openrouter.js
+http://localhost:3100/js/colors.js
+http://localhost:3100/js/families.js
+http://localhost:3100/js/texts-en.js
+http://localhost:3100/models/ssdlite_mobilenet_v2/model.json
+http://localhost:3100/models/ssdlite_mobilenet_v2/group1-shard1of5
+http://localhost:3100/models/ssdlite_mobilenet_v2/group1-shard2of5
+http://localhost:3100/models/ssdlite_mobilenet_v2/group1-shard3of5
+http://localhost:3100/models/ssdlite_mobilenet_v2/group1-shard4of5
+http://localhost:3100/models/ssdlite_mobilenet_v2/group1-shard5of5
+http://localhost:3100/api/descrever?idioma=pt
+
+Total: 44. Para outros endereços: 0.

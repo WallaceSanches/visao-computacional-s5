@@ -1,0 +1,19 @@
+# Dependências
+node_modules/
+
+# Segredos: nunca publicar
+.env
+.env.*
+!.env.example
+
+# Registos, ficheiros do sistema e preferências pessoais do editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Criado por "npm run build"
+entrega/
+
+# Ficheiros temporários do Word
+~$*

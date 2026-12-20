@@ -1,0 +1,209 @@
+Verificações da versão 2.0.0 com servidor
+Data: 2026-12-20. Chrome 159.0.8154.59 e Edge 159.0.4402.72, sem janela, Windows 11
+
+Simulado: a câmara, com fotografias repetidas em vídeo, e as respostas da OpenRouter.
+Na primeira secção, os comandos são acionados com eventos de rato e de teclado do próprio browser.
+
+Resultado: 320 verificações corretas, 160 em cada browser, 0 falhas
+As linhas abaixo são as do Chrome. No Edge, foram feitas as mesmas verificações, com o mesmo
+resultado. Só mudaram valores como horas, tempos e FPS.
+
+== Comandos com rato e teclado (39)
+
+OK   rato: "Ativar câmara" abre o consentimento
+OK   Esc recusa: a câmara não é ligada e a razão aparece
+OK   rato: "Fechar aviso"
+OK   rato: "Carregar imagem" abre a janela de ficheiros
+OK   a imagem escolhida é analisada | Papagaio de papel: 85% 81% 69% ; Pessoa: 78% 73% 60% 59%
+OK   a barra de comandos substitui o ecrã de entrada
+OK   o foco passou para a barra de comandos
+OK   rato: cada separador abre o seu painel, e só esse | resultados, filtros, alertas, historico, tempo, decisao, descricao, privacidade
+OK   teclado: setas, Home e End percorrem os separadores em círculo | filtros,alertas,filtros,privacidade,resultados,privacidade,resultados,filtros,resultados
+OK   teclado: Tab passa do separador para o painel aberto
+OK   teclado: Shift+Tab volta ao separador aberto
+OK   nenhum botão da barra está tapado por outro elemento
+OK   com o rato por cima, aparece o nome completo do botão
+OK   rato: "Limpar resultados" limpa e passa o foco para "Detetar"
+OK   teclado: Enter em "Detetar" analisa de novo
+OK   rato: "Privacidade" tapa a imagem
+OK   teclado: Espaço desliga o modo privacidade
+OK   rato: "Remover imagem" volta à entrada, com o foco em "Ativar câmara"
+OK   teclado: Enter em "Ativar câmara" abre o consentimento
+OK   teclado: Enter em "Aceitar e ativar" liga a câmara
+OK   o foco está no botão que desliga a câmara
+OK   teclado: Tab e Espaço põem a análise em pausa
+OK   em pausa, "Detetar" fica disponível e recebe o foco
+OK   teclado: deteção a pedido
+OK   teclado: retomar a análise
+OK   a ordem da tecla Tab segue a ordem do ecrã
+OK   rato: "Desativar" liberta a câmara e volta à entrada
+OK   rato: "Ver um exemplo" | Cadeira: 91% 76% 55% ; Pessoa: 81% ; Planta em vaso: 62%
+OK   rato: "Imagem", na barra, também abre a janela de ficheiros
+OK   rato e setas mudam a confiança mínima | 80% → 75%
+OK   "Repor filtros" volta a 50% e devolve o foco ao controlo
+OK   "Nenhuma" retira todas as categorias
+OK   a procura filtra a lista de categorias
+OK   rato: retirar "Cadeira" atualiza os resultados | Pessoa: 81% ; Planta em vaso: 62%
+OK   "Apagar histórico": o foco começa em "Cancelar"
+OK   cancelar mantém os registos
+OK   apagar remove todos os registos
+OK   rato: muda para inglês | Turn on camera
+OK   sem exceções nem avisos na consola
+
+== Ecrã de entrada, erros do modelo e arrastar ficheiros (15)
+
+OK   modelo em falta: o ecrã de entrada e o topo indicam o erro | Não foi possível carregar o modelo de deteção. Confirma que o servidor está ativo e tenta novamente.
+OK   modelo em falta: a câmara pode ser ligada, sem deteção
+OK   "Tentar novamente" volta a carregar | Modelo de deteção pronto
+OK   com o modelo pronto, a barra de progresso desaparece
+OK   uma imagem aberta durante o carregamento do modelo é analisada no fim | A carregar… → Cadeira: 91% 76% 55% ; Pessoa: 81% ; Planta em vaso: 62%
+OK   ao arrastar, a área fica assinalada, mesmo por cima dos botões
+OK   ao sair da área, deixa de estar assinalada
+OK   largar uma imagem no ecrã de entrada | Papagaio de papel: 85% 81% 69% ; Pessoa: 78% 73% 60% 59%
+OK   largar dois ficheiros: mensagem, e a imagem atual mantém-se | Larga um único ficheiro de imagem.
+OK   largar um ficheiro que não é imagem | Formato não suportado. Usa uma imagem JPEG, PNG ou WebP.
+OK   largar fora da área não faz o browser sair da página
+OK   com o foco em "Pausar", largar uma imagem não perde o foco
+OK   depois de retirado, o consentimento volta a ser pedido
+OK   recusar: nenhuma câmara é pedida e o ecrã de entrada mantém-se
+OK   sem exceções
+
+== Mensagens de erro em sete tamanhos de janela (29)
+
+OK   pt 1366×700: aviso, botões e pergunta sem sobreposição
+OK   pt 1366×700: todos os botões recebem o clique
+OK   pt 1366×600: aviso, botões e pergunta sem sobreposição
+OK   pt 1366×600: todos os botões recebem o clique
+OK   pt 1000×560: aviso, botões e pergunta sem sobreposição
+OK   pt 1000×560: todos os botões recebem o clique
+OK   pt 1920×940: aviso, botões e pergunta sem sobreposição
+OK   pt 1920×940: todos os botões recebem o clique
+OK   pt 768×1024: aviso, botões e pergunta sem sobreposição
+OK   pt 768×1024: todos os botões recebem o clique
+OK   pt 360×740: aviso, botões e pergunta sem sobreposição
+OK   pt 360×740: todos os botões recebem o clique
+OK   pt 320×600: aviso, botões e pergunta sem sobreposição
+OK   pt 320×600: todos os botões recebem o clique
+OK   en 1366×700: aviso, botões e pergunta sem sobreposição
+OK   en 1366×700: todos os botões recebem o clique
+OK   en 1366×600: aviso, botões e pergunta sem sobreposição
+OK   en 1366×600: todos os botões recebem o clique
+OK   en 1000×560: aviso, botões e pergunta sem sobreposição
+OK   en 1000×560: todos os botões recebem o clique
+OK   en 1920×940: aviso, botões e pergunta sem sobreposição
+OK   en 1920×940: todos os botões recebem o clique
+OK   en 768×1024: aviso, botões e pergunta sem sobreposição
+OK   en 768×1024: todos os botões recebem o clique
+OK   en 360×740: aviso, botões e pergunta sem sobreposição
+OK   en 360×740: todos os botões recebem o clique
+OK   en 320×600: aviso, botões e pergunta sem sobreposição
+OK   en 320×600: todos os botões recebem o clique
+OK   "Fechar aviso" fecha o aviso
+
+== Modo privacidade (23)
+
+OK   sem o modo, a pessoa é apresentada e registada | Cadeira,Pessoa,Planta em vaso
+OK   com o modo, a mesma imagem é analisada de novo, sem a pessoa | Cadeira: 91% 76% 55% ; Planta em vaso: 62%
+OK   o registo do histórico é substituído, e não repetido | Cadeira,Planta em vaso
+OK   o selo e a nota explicam o que foi feito
+OK   mosaico: todos os píxeis da pessoa estão em quadrados lisos e o resto não muda
+OK   a imagem guardada é igual à do ecrã
+OK   a imagem do relatório é igual à do ecrã, com uma nota, e é apagada no fim
+OK   a imagem enviada à IA é a tapada (só muda a compressão JPEG)
+OK   ao desligar o modo, a descrição mantém-se
+OK   ao ligar o modo, a descrição da imagem original é apagada
+OK   28 fotografias: as 49 pessoas com mais de 50%, em 20 delas, ficam todas tapadas e fora dos resultados
+OK   PNG transparente: a imagem tapada é opaca
+OK   uma pessoa vigiada não dá alerta
+OK   câmara: só aparecem imagens tapadas, e nunca o vídeo em direto | 62 quadros do ecrã verificados, 0 com o vídeo à vista
+OK   câmara: sem pessoas nos resultados, nos alertas e no histórico | Garrafa: 77% ; Mesa: 55%
+OK   em pausa, fica parada a última imagem analisada, com os seus resultados | Garrafa: 74%
+OK   em pausa, desligar o modo volta ao vídeo, sem caixas antigas
+OK   em pausa, ligar o modo analisa e tapa a imagem do momento
+OK   ligar e desligar depressa: nunca mostra o vídeo com o modo ligado
+OK   desligar a câmara apaga a cópia tapada
+OK   sem análise, a imagem não aparece e não pode ser guardada, impressa nem enviada | No modo privacidade, a imagem só aparece depois de analisada.
+OK   sem análise, Ctrl+P também não inclui a imagem
+OK   sem exceções
+
+== Decisão, linha do tempo e relatório (24)
+
+OK   separador fechado: as contas não são feitas | 1 lista por análise
+OK   ao abrir, mostra o caminho da última análise | 1917 → 13 → 5
+OK   a imagem mostra todas as caixas propostas
+OK   "Juntar as caixas repetidas" mostra as finais, iguais às da deteção
+OK   com menos confiança, há sempre mais caixas | 45%: 1917 → 14 → 5 | 40%: 1917 → 17 → 5 | 35%: 1917 → 18 → 5 | 30%: 1917 → 20 → 5 | 25%: 1917 → 23 → 5 | 20%: 1917 → 27 → 6 | 15%: 1917 → 38 → 8 | 10%: 1917 → 63 → 15 | 5%: 1917 → 322 → 80
+OK   os filtros e os resultados não mudam
+OK   ao fechar, voltam as caixas da deteção
+OK   ao reabrir, parte da confiança dos filtros | 1917 → 6 → 3
+OK   em inglês, os números e os textos são traduzidos | 1,917 / with confidence above 70%
+OK   sem imagem, o separador explica o que fazer | Ativa a câmara ou carrega uma imagem para veres o caminho até ao resultado.
+OK   três utilizações separadas por mais de 15 minutos dão três períodos | 20/12/2026, 13:49 – 13:56 | 20/12/2026, 12:42 | 20/12/2026, 11:36 – 11:37
+OK   o mais recente aparece primeiro
+OK   período mais antigo: tempos, posições e intervalos que se tocam contados uma vez
+OK   uma só análise: "um instante"
+OK   cada marca tem pelo menos 3 píxeis e fica dentro da linha
+OK   com a câmara, surge um período novo sem mudar o que está escolhido | posição 2 de 4
+OK   o gráfico acompanha a câmara
+OK   o botão abre a janela de impressão do browser
+OK   relatório com a câmara: imagem, objetos, linha do tempo e descrição
+OK   tudo cabe numa folha A4, mesmo com a descrição | 1 página
+OK   o título da página é reposto | Visão Computacional S5 — Deteção de Objetos
+OK   em inglês, a folha é traduzida e a descrição mantém o idioma em que foi pedida
+OK   sem imagem, a folha diz que não há nada para apresentar
+OK   sem exceções
+
+== Funções da versão anterior (24)
+
+OK   modelo pronto | Pronto (placa gráfica)
+OK   não tem os elementos do ficheiro único
+OK   aviso de arranque retirado
+OK   a 1366 × 640, os botões ficam à vista
+OK   imagem carregada | Papagaio de papel: 85% 81% 69% ; Pessoa: 78% 73% 60% 59%
+OK   descrição com IA, através do servidor
+OK   erro 401 com a mensagem do ficheiro .env
+OK   o browser nunca recebe a chave nem contacta a OpenRouter
+OK   guardar imagem
+OK   câmara (simulada) em tempo real | Cão: 96% 90% ; Pessoa: 60% | 10,7 FPS
+OK   aviso na imagem | Surgiu: Cão
+OK   a moldura do alerta e o aviso estão à vista, sem taparem os comandos
+OK   na monitorização não são assinaladas pessoas | Cão: 96% 90%
+OK   na monitorização, o separador Decisão também não inclui pessoas
+OK   em ecrã inteiro, a imagem ocupa a janela toda
+OK   em ecrã inteiro, os comandos, o selo e as caixas continuam à vista
+OK   ao sair, volta ao tamanho anterior
+OK   pausa: sem caixas sobre a imagem em movimento
+OK   em pausa, deteta a pedido
+OK   inglês | Dog: 96% 90% ; Person: 60%
+OK   desativar liberta a câmara
+OK   sem exceções
+OK   sem bloqueios da política de segurança
+OK   só são contactados o próprio servidor e endereços locais | http://localhost:3103
+
+== Contraste, tamanho dos comandos e sobreposições (6)
+
+OK   etiquetas sobre a imagem: contraste de pelo menos 4,5:1 nas 80 cores | 5.18:1
+OK   contraste de pelo menos 4,5:1 (3:1 em texto grande) | 2981 textos medidos
+OK   todos os comandos têm pelo menos 24 × 24 píxeis (mínimo da WCAG 2.2), exceto ligações no meio do texto
+OK   selos, aviso e comandos nunca se sobrepõem, em 14 larguras, com rato e com ecrã tátil, nos dois idiomas | 56 medições
+OK   nenhuma etiqueta fica por baixo dos selos, dos avisos ou dos comandos | 38 medições
+OK   sem exceções
+
+== Disposição
+
+Sem deslocamento horizontal em 10 larguras, de 320 a 1280 píxeis, como computador e como telemóvel, nos dois browsers.
+Parte da imagem tapada com todos os selos e o aviso mais comprido, por largura do ecrã: 320 píxeis: 52%, 360 píxeis: 44%, 740 píxeis: 27%, 1366 píxeis: 10%.
+
+== Ritmo da análise com a câmara simulada, sem mais nada a correr (o máximo configurado é 15 FPS)
+
+                                            FPS            mediana   tempo por análise
+1.1, 1280 × 720, com servidor               14,8 a 15,5    14,8      44 a 46 ms
+2.0, 1280 × 720, com servidor               14,8 a 15,5    14,8      31 a 44 ms
+2.0, 1280 × 720, num só ficheiro            14,8 a 15,8    14,8      40 a 45 ms
+1.1, 1920 × 1080, com servidor              14,8 a 15,5    14,8      48 a 57 ms
+2.0, 1920 × 1080, com servidor              14,8 a 15,5    14,8      52 a 53 ms
+2.0, 1920 × 1080, num só ficheiro           14,6 a 15,5    14,8      46 a 48 ms
+2.0, 1920 × 1080, modo privacidade          13,6 a 15,5    14,8      43 a 59 ms
+2.0, 1920 × 1080, separador Decisão aberto  14,8 a 15,5    14,8      42 a 53 ms
+
+Tensores em memória: 262, sem aumento em nenhuma medição.

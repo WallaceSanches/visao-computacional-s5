@@ -1,0 +1,5 @@
+# O mesmo conteúdo em todos os sistemas, mesmo com a conversão de fins de linha ativa no Git.
+* text=auto eol=lf
+
+# Pesos do modelo: qualquer alteração impediria o seu carregamento.
+public/models/ssdlite_mobilenet_v2/group1-shard* binary

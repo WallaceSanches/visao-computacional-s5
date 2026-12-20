@@ -1,0 +1,14 @@
+Comando: npm audit
+Data: 2026-12-20
+
+found 0 vulnerabilities
+
+Comando: npm ls --depth=0
+
+visao-computacional-s5@2.0.0
++-- @tensorflow-models/coco-ssd@2.2.3
++-- @tensorflow/tfjs@4.22.0
++-- express-rate-limit@8.7.6
++-- express@5.3.0
++-- helmet@9.0.0
+`-- rollup@5.0.4
