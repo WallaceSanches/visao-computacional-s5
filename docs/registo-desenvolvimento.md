@@ -812,9 +812,18 @@ Na fotografia de exemplo, o número de caixas acima da confiança mínima e o n�
 - A linha do tempo depende do histórico, que guarda os últimos 500 registos e pode estar desligado.
 - Não foi testada num telemóvel real, no Firefox nem no Safari.
 
+## Publicação (2026-12-20)
+
+O projeto está em <https://github.com/WallaceSanches/visao-computacional-s5>, um repositório público com a licença MIT.
+
+Antes do envio:
+
+- Foram procurados chaves, e-mails e caminhos pessoais nos 120 ficheiros a publicar, sem resultados. O ficheiro `.env` fica de fora.
+- Uma cópia limpa do repositório foi instalada com `npm ci`. Passou os 82 testes, arrancou e criou um ficheiro único igual ao do projeto.
+- Duas capturas do autor não foram incluídas, por mostrarem dados pessoais.
+
 ## Pendente
 
 - Validação do ficheiro único da versão 2.0 pelo autor, com a webcam e uma descrição real com IA.
 - Validação das funções do grupo 2, como a monitorização e a interface em inglês. Duas das capturas em falta mostram-nas.
 - Cinco das sete capturas do autor, listadas em [evidencias](../evidencias/README.md).
-- Publicação no GitHub.
